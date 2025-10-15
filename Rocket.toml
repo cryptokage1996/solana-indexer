@@ -1,0 +1,28 @@
+[default]
+address = "127.0.0.1"
+port = 8000
+workers = 4
+keep_alive = 5
+log_level = "normal"
+
+[default.limits]
+forms = "32 kB"
+json = "1 MiB"
+
+[default.databases.solana_indexer]
+url = "postgres://postgres:postgres@localhost:5432/solana_indexer"
+min_connections = 2
+max_connections = 10
+connect_timeout = 5
+idle_timeout = 120
+
+[debug]
+address = "127.0.0.1"
+port = 8000
+log_level = "debug"
+
+[release]
+address = "0.0.0.0"
+port = 8000
+log_level = "critical"
+
